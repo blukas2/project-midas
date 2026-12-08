@@ -71,7 +71,6 @@ class TestMainWindowComponents:
             }),
             returns={"1y": 10},
             annualized_returns={"1y": 8},
-            volatility={"1y": 5},
             correlation_matrix=pd.DataFrame({"ABC": [1.0]}, index=["ABC"]),
             content={},
         ))
@@ -81,7 +80,7 @@ class TestMainWindowComponents:
 
         assert set(figures) == {
             "portfolio-history", "allocation", "portfolio-returns",
-            "annualized-returns", "portfolio-volatility", "correlation",
+            "annualized-returns", "correlation",
         }
         assert list(figures["portfolio-history"].data[0].y) == [100, 110]
         assert list(figures["portfolio-returns"].data[0].y) == [10.0]

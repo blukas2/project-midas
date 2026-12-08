@@ -122,7 +122,6 @@ class MainWindowComponents:
             ChartCardSpec("allocation", "Portfolio allocation"),
             ChartCardSpec("portfolio-returns", "Portfolio returns"),
             ChartCardSpec("annualized-returns", "Annualized returns"),
-            ChartCardSpec("portfolio-volatility", "Volatility"),
             ChartCardSpec("correlation", "Asset correlation", wide=True),
         ]
         self.dashboard = PlotlyDashboard(
@@ -179,9 +178,6 @@ class MainWindowComponents:
             "portfolio-returns": self.chart_factory.bar_chart(getattr(portfolio, "returns", {}), mode),
             "annualized-returns": self.chart_factory.bar_chart(
                 getattr(portfolio, "annualized_returns", {}), mode
-            ),
-            "portfolio-volatility": self.chart_factory.bar_chart(
-                getattr(portfolio, "volatility", {}), mode, "Volatility"
             ),
             "correlation": self.chart_factory.heatmap(
                 getattr(portfolio, "correlation_matrix", pd.DataFrame()), mode

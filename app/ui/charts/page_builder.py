@@ -39,11 +39,10 @@ class DashboardPageBuilder:
         return self._html_document(title, cards, metrics, layout_class, script)
 
     def _dashboard_cards(self, chart_cards, include_holdings):
+        cards = self._chart_cards(chart_cards)
         if not include_holdings:
-            return self._chart_cards(chart_cards)
-        initial_cards = self._chart_cards(chart_cards[:2])
-        remaining_cards = self._chart_cards(chart_cards[2:])
-        return initial_cards + self._holdings_card() + remaining_cards
+            return cards
+        return cards + self._holdings_card()
 
     def _chart_cards(self, chart_cards):
         cards = [self._chart_card(card) for card in chart_cards]
@@ -176,16 +175,16 @@ class DashboardPageBuilder:
         .card.wide { grid-column: span 12; }
         .card .plot { width: 100%; height: 250px; }
         .card.wide .plot { height: 300px; }
-        .portfolio-layout #portfolio-history { grid-column: span 8; }
-        .portfolio-layout #allocation { grid-column: span 4; }
-        .portfolio-layout #holdings-card { grid-column: span 6; }
+        .portfolio-layout #portfolio-history { grid-column: span 6; }
+        .portfolio-layout #allocation { grid-column: span 6; }
+        .portfolio-layout #holdings-card { grid-column: span 12; }
         .portfolio-layout #portfolio-returns,
         .portfolio-layout #annualized-returns { grid-column: span 3; }
-        .portfolio-layout #portfolio-volatility { grid-column: span 4; }
-        .portfolio-layout #correlation { grid-column: span 8; }
+        .portfolio-layout #correlation { grid-column: span 6; }
         #asset-history { grid-column: span 8; }
         #asset-returns { grid-column: span 4; }
         .portfolio-layout #portfolio-history .plot,
+        .portfolio-layout #allocation .plot { height: 350px; }
         .portfolio-layout #correlation .plot { height: 280px; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
         th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
@@ -196,8 +195,8 @@ class DashboardPageBuilder:
             .portfolio-layout #holdings-card,
             .portfolio-layout #portfolio-returns,
             .portfolio-layout #annualized-returns,
-            .portfolio-layout #portfolio-volatility,
             .portfolio-layout #correlation { grid-column: span 6; }
+            .portfolio-layout #holdings-card,
             .portfolio-layout #correlation { grid-column: span 12; }
             #asset-history, #asset-returns { grid-column: span 6; }
         }
@@ -210,7 +209,6 @@ class DashboardPageBuilder:
             .portfolio-layout #holdings-card,
             .portfolio-layout #portfolio-returns,
             .portfolio-layout #annualized-returns,
-            .portfolio-layout #portfolio-volatility,
             .portfolio-layout #correlation,
             #asset-history, #asset-returns { grid-column: span 1; }
             header { align-items: flex-start; flex-direction: column; gap: 4px; }

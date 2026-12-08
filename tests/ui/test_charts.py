@@ -81,7 +81,7 @@ class TestDashboardPageBuilder:
         assert "responsive: true" in page
         assert '<script src="https://midas-plotly.example/plotly.min.js"></script>' in page
         assert "grid-template-columns: repeat(12, minmax(0, 1fr))" in page
-        assert "portfolio-layout #portfolio-history { grid-column: span 8; }" in page
+        assert "portfolio-layout #portfolio-history { grid-column: span 6; }" in page
         assert "overflow-y: auto" in page
         assert "#holdings { max-height" not in page
         assert "chart.innerHTML = ''" not in page
@@ -96,7 +96,6 @@ class TestDashboardPageBuilder:
                 ChartCardSpec("allocation", "Allocation"),
                 ChartCardSpec("portfolio-returns", "Returns"),
                 ChartCardSpec("annualized-returns", "Annualized"),
-                ChartCardSpec("portfolio-volatility", "Volatility"),
                 ChartCardSpec("correlation", "Correlation", wide=True),
             ],
             include_holdings=True,
@@ -104,9 +103,8 @@ class TestDashboardPageBuilder:
 
         assert 'class="dashboard-grid portfolio-layout"' in page
         assert 'id="holdings-card"' in page
-        assert ".portfolio-layout #holdings-card { grid-column: span 6; }" in page
-        assert ".portfolio-layout #portfolio-volatility { grid-column: span 4; }" in page
-        assert ".portfolio-layout #correlation { grid-column: span 8; }" in page
+        assert ".portfolio-layout #holdings-card { grid-column: span 12; }" in page
+        assert ".portfolio-layout #correlation { grid-column: span 6; }" in page
 
     def test_asset_history_and_returns_share_the_wide_dashboard_row(self):
         page = DashboardPageBuilder().build(

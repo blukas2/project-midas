@@ -62,7 +62,6 @@ def _create_portfolio_dashboard(root, dashboard_class, card_class):
         card_class("allocation", "Allocation"),
         card_class("portfolio-returns", "Returns"),
         card_class("annualized-returns", "Annualized"),
-        card_class("portfolio-volatility", "Volatility"),
         card_class("correlation", "Correlation", wide=True),
     ]
     dashboard = dashboard_class(
@@ -86,7 +85,7 @@ def _render_and_assert_charts(root, dashboard, factory, application, pandas):
 
 def _assert_rendered_portfolio(root, dashboard, application):
     result = _evaluate_chart_state(root, dashboard, application)
-    assert len(result["charts"]) == 6
+    assert len(result["charts"]) == 5
     assert all(chart["data"] == 1 and chart["svgs"] > 0 for chart in result["charts"])
     _assert_portfolio_grid(result["spans"])
     assert dashboard._last_render_errors == []
@@ -94,13 +93,12 @@ def _assert_rendered_portfolio(root, dashboard, application):
 
 def _assert_portfolio_grid(spans):
     expected_spans = {
-        "portfolio-history": "span 8",
-        "allocation": "span 4",
-        "holdings-card": "span 6",
+        "portfolio-history": "span 6",
+        "allocation": "span 6",
+        "holdings-card": "span 12",
         "portfolio-returns": "span 3",
         "annualized-returns": "span 3",
-        "portfolio-volatility": "span 4",
-        "correlation": "span 8",
+        "correlation": "span 6",
     }
     assert spans == expected_spans
 
@@ -116,7 +114,6 @@ def _portfolio_figures(factory, pandas, populated):
         "allocation": factory.donut_chart(allocations, "Light"),
         "portfolio-returns": factory.bar_chart(returns, "Light"),
         "annualized-returns": factory.bar_chart(returns, "Light"),
-        "portfolio-volatility": factory.bar_chart(returns, "Light", "Volatility"),
         "correlation": factory.heatmap(correlations, "Light"),
     }
 
@@ -138,7 +135,7 @@ def _evaluate_chart_state(root, dashboard, application):
         "JSON.stringify({charts:[...document.querySelectorAll('.plot')].map(plot=>"
         "({data:plot.data.length,svgs:plot.querySelectorAll('svg').length})),"
         "spans:Object.fromEntries(['portfolio-history','allocation','holdings-card',"
-        "'portfolio-returns','annualized-returns','portfolio-volatility','correlation']"
+        "'portfolio-returns','annualized-returns','correlation']"
         ".map(id=>[id,getComputedStyle(document.getElementById(id)).gridColumnStart]))})"
     )
     dashboard.browser.evaluate_js(script, result.put)
